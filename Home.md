@@ -1,1 +1,87 @@
-Welcome to the lectureStudio wiki!
+Welcome to the lectureStudio wiki! This wiki gives you a short overview over the design concepts of this project. It is assumed that you have a basic understanding of Java programming elements.
+
+## Getting started with the project management tool
+
+lectureStudio is managed with the project management and comprehension tool [Apache Maven](https://maven.apache.org). It simplifies and standardizes the project creation process, increases reusability and does most of the build-related tasks. Maven is based on the concept of a project object model (POM) which you can define in `pom.xml` files.
+
+This project comprises several modules. Each module contains code and data related to its context and has its own folder in the project's root directory. A module has its own `pom.xml` file which defines the dependencies for this module.
+
+## GUI applications
+
+Currently, there are three GUI applications:
+* lecturePresenter: presenting, recording and/or streaming of lectures.
+* lectureEditor: post-processing and export to commonly used video formats of recorded presentations.
+* lecturePlayer *(obsolete)*: playback of recorded and receiving streamed presentations.
+
+A GUI application consists of several modules. Let's take for example the lecturePresenter application. The stable version is based on the Java Swing GUI widget toolkit. In the following, we will only consider the Swing version exemplary. As you can see, there are three modules having *'presenter'* in the module name.
+
+* lect-presenter-api: specifies and implements the common logic to perform tasks for presenting, recording and/or streaming of lectures.
+* lect-presenter-swing: implements only the user interface based on the Swing toolkit.
+* lect-presenter-fx: implements only the user interface based on the newer JavaFX GUI toolkit.
+
+Separation of concerns is fundamental when building an application. Each module addresses a separate concern. A common design pattern to achieve this is the Model-View-Controller (MVC) or the Model-View-Presenter (MVP) pattern. In a nutshell, the `Model` encapsulates the data/state, the `View` encapsulates the UI and the `Controller/Presenter` are the main driver of the application.
+
+All GUI applications implemented within lectureStudio utilize the MVP pattern. Although MVP is a derivation of MVC, they do have their slight differences. In MVP, the Presenter contains the UI logic for the View. All invocations from the View delegate directly to the Presenter. The Presenter is also decoupled directly from the View and talks to it through an interface. This allows mocking of the View in a unit test. The View is as simple as possible and contains almost zero logic. 
+
+Furthermore, our implementation utilizes the *Passive View* variation of MVP. The View and Model are completely shielded from one another. The Model may raise events, but the Presenter subscribes to them for updating the View. For this the View exposes setter methods that the Presenter uses to set the data.
+
+The pros of this approach are: we provide maximum testability surface and a clean separation of the View and Model. One disadvantage is that we are doing all the data binding ourselves (all the setter properties) which results in more work.
+
+### Brief overview over the *lecturePresenter* implementation
+
+#### Module lect-presenter-api
+
+The packages related to the MVP pattern are:
+
+* `org.lecturestudio.presenter.api.model`: contains Model classes.
+* `org.lecturestudio.presenter.api.view`: contains all View interfaces.
+* `org.lecturestudio.presenter.api.presenter`: contains all Presenters.
+
+The application state is being managed through the `PresenterContext` which extends the `ApplicationContext`. The `ApplicationContext` contains all required objects necessary to run an application:
+
+* The `Configuration` contains all settings related to the specific application context.
+* The `Dictionary` is used to retrieve translated text in accordance with the language setting.
+* The `EventBus` to communicate with decoupled objects via the publish/subscribe messaging.
+
+#### Module lect-presenter-swing
+
+The most important packages are:
+
+* `org.lecturestudio.presenter.swing`: contains the `PresenterApplication` class which is the entry point of the application.
+* `org.lecturestudio.presenter.swing.view`: contains all Swing View implementations related to the MVP pattern.
+
+The `resource/views` directory contains all view definitions which in turn have their own directory. The UI of a Swing View is defined in XML format that enables you to compose layouts in a fashion similar to JavaFX. For that we use the [SwiX<sup>ml</sup>](http://swixml.org) GUI generating engine. Each implemented View has its own directory with the name of the view. If a view has to show translated text, the directory also contains files with translations only related to this specific view.
+
+Let's take the `AboutView` as an example. The directory is named `about` and contains the following files that also have the prefix `about`:
+* about.xml: the defined layout of the view in XML format.
+* about_de_DE.properties: used text in the view translated into German.
+* about_en_US.properties: used text in the view translated into English.
+
+Now, let's take a look at the implementing class.
+
+```java
+@SwingView(name = "about")                      (1)
+public class SwingAboutView extends ContentPane implements AboutView {
+
+    private JLabel versionLabel;                (2)
+
+    ...
+
+    @Override
+    public void setAppVersion(String version) {
+        SwingUtils.invoke(() -> {               (3)
+            versionLabel.setText(version);
+        });
+    }
+
+    @ViewPostConstruct                          (4)
+    private void initialize() {
+        ...
+    }
+}
+```
+
+1. The annotation `@SwingView(name = "about")` is required in order to use the approach with Swing XML views described above. The name value of this annotation is `about` which points to the directory with the defined UI layout in XML format and translation files.
+2. The automatically injected JLabel reference which has the ID *versionLabel* in the XML layout. You don't have to create and assign this member variable.
+3. Modify the Swing UI state only in the Swing Event Dispatching Thread (EDT).
+4. The method annotation `@ViewPostConstruct` is optional and can be used to initialize the view after it has been created.
