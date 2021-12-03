@@ -100,7 +100,7 @@ Let's take the `AboutView` as an example. The directory is named `about` and con
 
 Now, let's take a look at the implementing class.
 
-```java
+```Java
 @SwingView(name = "about")                      (1)
 public class SwingAboutView extends ContentPane implements AboutView {
 
@@ -126,3 +126,46 @@ public class SwingAboutView extends ContentPane implements AboutView {
 2. The automatically injected JLabel reference which has the ID *versionLabel* in the XML layout. You don't have to create and assign this member variable.
 3. Modify the Swing UI state only in the Swing Event Dispatching Thread (EDT).
 4. The method annotation `@ViewPostConstruct` is optional and can be used to initialize the view after it has been created.
+
+## Design concepts
+
+### EventBus
+Many classes, e.g. the Presenter classes of the MVP pattern, utilize the EventBus which allows publish-subscribe communication between components. The EventBus helps with loose coupling the components without requiring the components to be aware of each other. Another aspect of its use is that it allows for better testability and flexibility.
+
+Utilizing this pattern introduces three actors: the EventBus, the Publishers (event creators) and the Subscribers (event processors). The Publishers are responsible for emitting the events which are then passed on to the EventBus. These events are sent to all Subscribers that have subscribed to that specific event. Subscribers process the event data with their own logic.
+
+#### Accessing the EventBus
+As previously mentioned, the `ApplicationContext` contains all required objects necessary to run an application and with it the EventBus. Since each application has its own `ApplicationContext` injected, you can retrieve the EventBus from it any time by calling `getEventBus()`.
+
+#### Subscribing to events
+
+Create a handler method to receive specific events. The method has to be `public` and annotated with `@Subscribe`.
+
+```Java
+public class EventHandler {
+
+    EventHandler(ApplicationContext context) {
+        // Subscribe to an event by registering this class on the EventBus.
+        context.getEventBus().register(this);
+    }
+
+    @Subscribe
+    public void onCustomEvent(CustomEvent event) {
+       // Process event...
+    }
+}
+```
+
+#### Posting events
+Create a custom event that shall be published.
+
+```Java
+public class CustomEvent {
+    // Any required members.
+
+    // Constructors, Getters and Setters.
+}
+
+// Somewhere in a component.
+context.getEventBus().post(new CustomEvent());
+```
