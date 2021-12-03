@@ -6,6 +6,49 @@ lectureStudio is managed with the project management and comprehension tool [Apa
 
 This project comprises several modules. Each module contains code and data related to its context and has its own folder in the project's root directory. A module has its own `pom.xml` file which defines the dependencies for this module.
 
+## Using an IDE
+
+This section shows how to build, run and debug applications in an IDE. As an example, two IDEs - Eclipse and IntelliJ IDEA - are used for the steps to be executed.
+
+### Importing the project
+
+Clone with GIT or download as ZIP the project sources and import it into your IDE.
+
+#### Import to Eclipse
+1. File → Import...
+2. Maven → Existing Maven Projects, press _Next_.
+3. Select the path to the cloned or extracted archive folder named _lectureStudio_ and click _Finish_.
+
+#### Import to IntelliJ IDEA
+1. File → Open...
+2. Select the path to the cloned or extracted archive folder named _lectureStudio_.
+
+### Building and Running
+
+After the project is opened in your IDE and all dependencies have been resolved there are several ways to run applications. The preferred way is to run the application in question as a _Java Application_.
+
+#### Run as a Java Application
+
+* To run **lecturePresenter** expand the module `lect-presenter-swing` in the Package/Project Explorer within your IDE and navigate to the package `org.lecturestudio.presenter.swing`. The entry point of lecturePresenter is the `PresenterApplication` class.
+* To run **lectureEditor** expand the module `lect-editor-fx` in the Package/Project Explorer within your IDE and navigate to the package `org.lecturestudio.editor.javafx`. The entry point of lectureEditor is the `EditorFxApplication` class.
+
+##### Eclipse
+1. Right-click on the `PresenterApplication`/`EditorFxApplication` class in Package Explorer and select in the context menu `Run As → Run Configurations...`
+2. Select the tab _(x)= Arguments_.
+3. Add Java library path to _VM arguments_:<br>
+`-Djava.library.path=lib/native/{OS}-x86_64` where you replace `{OS}` with one of these entries `linux, maxosx, windows` depending on the operating system on which you are running your IDE.
+4. Under _Working directory_ select _Other_ and navigate to the root project folder of lectureStudio, e.g. `D:\lectureStudio` or `/home/user/lectureStudio`.
+5. Finally click _Run_.
+
+##### IntelliJ IDEA
+
+1. Right-click on the `PresenterApplication`/`EditorFxApplication` class in Project Explorer and select in the context menu `Modify Run Configuration...`
+2. Add Java library path to _VM options_:<br>
+`-Djava.library.path=lib/native/{OS}-x86_64` where you replace `{OS}` with one of these entries `linux, maxosx, windows` depending on the operating system on which you are running your IDE.
+3. Click on `Modify options` and make sure `Do not build before run` is not selected.<br>
+Optionally disable `Specify classes and packages` under Code Coverage.
+5. Finally click on _Apply_ and then _Run_.
+
 ## GUI applications
 
 Currently, there are three GUI applications:
