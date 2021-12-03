@@ -212,7 +212,7 @@ public class CustomClass {
 }
 ```
 
-This project primarily uses Constructor Injection.
+This project primarily uses Constructor Injection as it gives a clear view on what is really required to run the specific component.
 
 #### Scopes
 
