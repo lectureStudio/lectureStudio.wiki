@@ -47,7 +47,7 @@ After the project is opened in your IDE and all dependencies have been resolved 
 Optionally disable `Specify classes and packages` under Code Coverage.
 5. Finally click on _Apply_ and then _Run_.
 
-## GUI applications
+## GUI Applications
 
 Currently, there are three GUI applications:
 * lecturePresenter: presenting, recording and/or streaming of lectures.
@@ -127,7 +127,7 @@ public class SwingAboutView extends ContentPane implements AboutView {
 3. Modify the Swing UI state only in the Swing Event Dispatching Thread (EDT).
 4. The method annotation `@ViewPostConstruct` is optional and can be used to initialize the view after it has been created.
 
-## Design concepts
+## Design Concepts
 
 ### EventBus
 Many classes, e.g. the Presenter classes of the MVP pattern, utilize the EventBus which allows publish-subscribe communication between components. The EventBus helps with loose coupling the components without requiring the components to be aware of each other. Another aspect of its use is that it allows for better testability and flexibility.
