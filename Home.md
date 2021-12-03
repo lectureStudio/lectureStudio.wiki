@@ -169,3 +169,53 @@ public class CustomEvent {
 // Somewhere in a component.
 context.getEventBus().post(new CustomEvent());
 ```
+
+### Dependency Injection
+Dependency Injection (DI) is a design pattern that facilitates the resolving of dependencies for objects. Typically, each object manages its own dependencies on other objects or resources. With the help of DI, the task of object management is transferred to a central component. This project uses [Google Guice](https://github.com/google/guice) as its DI framework that takes over the task of object management.
+
+Guice supports the standard types of injections. To inject objects, the annotation `@Inject` has to be used with any injection type.
+
+1. Field Injection
+
+```Java
+public class CustomClass {
+
+    @Inject
+    ApplicationContext context;
+
+}
+```
+
+2. Method Injection
+
+```Java
+public class CustomClass {
+
+    @Inject
+    public void setApplicationContext(ApplicationContext context) {
+        this.context = context;
+    }
+
+}
+```
+
+3. Constructor Injection
+
+```Java
+public class CustomClass {
+
+    @Inject
+    CustomClass(ApplicationContext context) {
+        this.context = context;
+    }
+
+}
+```
+
+This project primarily uses Constructor Injection.
+
+#### Scopes
+
+By default, a new instance of an object is created each time it is injected. This behaviour is configurable via scopes. Instances of an object can be reused for the lifetime of the application.
+
+Guice comes with a built-in `@Singleton` scope that reuses the same instance during the lifetime of an application.
