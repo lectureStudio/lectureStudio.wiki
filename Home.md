@@ -30,7 +30,7 @@ After the project is opened in your IDE and all dependencies have been resolved 
 * To run **lecturePresenter** expand the module `lect-presenter-swing` in the Package/Project Explorer within your IDE and navigate to the package `org.lecturestudio.presenter.swing`. The entry point of lecturePresenter is the `PresenterApplication` class.
 * To run **lectureEditor** expand the module `lect-editor-fx` in the Package/Project Explorer within your IDE and navigate to the package `org.lecturestudio.editor.javafx`. The entry point of lectureEditor is the `EditorFxApplication` class.
 
-##### Eclipse
+##### Run in Eclipse
 1. Right-click on the `PresenterApplication`/`EditorFxApplication` class in Package Explorer and select in the context menu `Run As → Run Configurations...`
 2. Select the tab _(x)= Arguments_.
 3. Add Java library path to _VM arguments_:<br>
@@ -38,7 +38,7 @@ After the project is opened in your IDE and all dependencies have been resolved 
 4. Under _Working directory_ select _Other_ and navigate to the root project folder of lectureStudio, e.g. `D:\lectureStudio` or `/home/user/lectureStudio`.
 5. Finally click _Run_.
 
-##### IntelliJ IDEA
+##### Run in IntelliJ IDEA
 
 1. Right-click on the `PresenterApplication`/`EditorFxApplication` class in Project Explorer and select in the context menu `Modify Run Configuration...`
 2. Add Java library path to _VM options_:<br>
