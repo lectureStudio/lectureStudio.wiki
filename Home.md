@@ -23,11 +23,9 @@ Clone with GIT or download as ZIP the project sources and import it into your ID
 1. File → Open...
 2. Select the path to the cloned or extracted archive folder named _lectureStudio_.
 
-### Building and Running
+### Run as a Java Application
 
 After the project is opened in your IDE and all dependencies have been resolved there are several ways to run applications. The preferred way is to run the application in question as a _Java Application_.
-
-#### Run as a Java Application
 
 * To run **lecturePresenter** expand the module `lect-presenter-swing` in the Package/Project Explorer within your IDE and navigate to the package `org.lecturestudio.presenter.swing`. The entry point of lecturePresenter is the `PresenterApplication` class.
 * To run **lectureEditor** expand the module `lect-editor-fx` in the Package/Project Explorer within your IDE and navigate to the package `org.lecturestudio.editor.javafx`. The entry point of lectureEditor is the `EditorFxApplication` class.
