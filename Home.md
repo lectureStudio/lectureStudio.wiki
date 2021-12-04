@@ -219,3 +219,9 @@ This project primarily uses Constructor Injection as it gives a clear view on wh
 By default, a new instance of an object is created each time it is injected. This behaviour is configurable via scopes. Instances of an object can be reused for the lifetime of the application.
 
 Guice comes with a built-in `@Singleton` scope that reuses the same instance during the lifetime of an application.
+
+### The Executable Interface
+
+The `Executable` interface provides a consistent mechanism for executable components managed by life cycle methods. Life cycle methods are: `init()`, `start()`, `suspend()`, `stop()` and `destroy()`. Besides the actual logic, an executable component also consists of a state machine that controls the transitions between states whenever a life cycle method is invoked. The current state can be monitored by observing the `ExecutableState`. There is an abstract class, the `ExecutableBase`, that implements the default logic for the state machine of an executable component.
+
+Extending the `ExecutableBase` class comes in handy whenever your component requires at least starting and stopping it. Further, the executable component will strictly transition to the next possible valid state in order to protect the internal state of your implemented logic. Trying to transition into an invalid state will throw an `ExecutableException`. This allows to create robust components that all have a unified interface and are easier to manage through life cycle methods.
